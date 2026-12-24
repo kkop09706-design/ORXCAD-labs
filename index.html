@@ -101,6 +101,10 @@ h1{background:linear-gradient(100deg,#fff 30%,var(--cyan) 50%,#fff 70%) 0 0/250%
 section{border-bottom-color:rgba(34,230,255,.2)}
 h2{text-shadow:0 0 24px rgba(34,230,255,.55)}
 @media(prefers-reduced-motion:reduce){.hero::after,.emblem svg,h1,.shot::before{animation:none!important}}
+.shots figure{min-width:0}
+.shots .shot{aspect-ratio:6/5}
+figcaption{color:var(--mute);font-size:.8rem;margin-top:8px;text-align:center}
+@media(min-width:760px){.shots{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -159,14 +163,11 @@ h2{text-shadow:0 0 24px rgba(34,230,255,.55)}
  <div class="wrap reveal">
   <p class="tag">Featured game</p>
   <h2>Starbreak Protocol</h2>
-  <!-- EDIT: replace with your real game description and features -->
-  <p class="copy">The stars are breaking and the protocol is live. Step into Starbreak Protocol, a sci-fi adventure from ORXCAD Labs. Your full game description goes here.</p>
-  <ul class="features"><li>Sci-fi setting</li><li>Feature two</li><li>Feature three</li></ul>
-  <!-- EDIT: replace the text in a box with <img src="shot1.jpg" alt="Gameplay"> -->
+  <p class="copy">A sci-fi space shooter from ORXCAD Labs. Take on campaign missions, collect Spacey Cubes, and build your fleet in the hangar with new ships, stat upgrades and shields. Ships range up to Mythic rarity, including Ravana's Chariot, inspired by the Ramayana.</p>
+  <ul class="features"><li>Campaign levels</li><li>Ship hangar</li><li>Upgrades and shields</li><li>WASD move, mouse shoot</li></ul>
   <div class="shots">
-   <div class="shot">SCREENSHOT 01</div>
-   <div class="shot">SCREENSHOT 02</div>
-   <div class="shot">SCREENSHOT 03</div>
+   <figure><div class="shot"><img src="shot1.jpg" alt="Starbreak Protocol main menu with a fighter ship above a launch pad"></div><figcaption>Mission Control</figcaption></figure>
+   <figure><div class="shot"><img src="shot2.jpg" alt="Ship Hangar showing the Mythic ship Ravana's Chariot"></div><figcaption>Ship Hangar</figcaption></figure>
   </div>
   <!-- EDIT: put your itch.io game link in href -->
   <a class="btn fill" href="https://YOUR-USERNAME.itch.io/starbreak-protocol" target="_blank" rel="noopener">Download on itch.io</a>
