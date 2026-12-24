@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="ORXCAD Labs - Indie game studio. Creators of Starbreak Protocol.">
-  <title>ORXCAD Labs | Indie Game Studio</title>
+  <meta name="description" content="ORXCAD Labs - High-tech indie game studio. Creators of Starbreak Protocol.">
+  <title>ORXCAD Labs | High-Tech Indie Studio</title>
   <style>
     :root {
       --bg: #000000;
-      --bg-card: #0a0a0a;
-      --bg-elevated: #111111;
-      --neon: #ff0033;
-      --neon-dim: #cc0029;
-      --neon-glow: rgba(255, 0, 51, 0.45);
-      --text: #f0f0f0;
-      --text-muted: #999999;
-      --border: #222222;
+      --bg-card: rgba(0, 20, 30, 0.55);
+      --bg-elevated: rgba(0, 30, 40, 0.4);
+      --cyan: #00e5ff;
+      --cyan-dim: #00b8d4;
+      --cyan-glow: rgba(0, 229, 255, 0.35);
+      --cyan-soft: rgba(0, 229, 255, 0.12);
+      --text: #e0f7fa;
+      --text-muted: #7a9ea8;
+      --border: rgba(0, 229, 255, 0.18);
       --white: #ffffff;
-      --logo-blue: #2b6cff;
     }
 
     * {
@@ -38,15 +38,26 @@
       overflow-x: hidden;
     }
 
-    /* ===== NAV ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
     .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 1.25rem;
       display: flex;
@@ -63,18 +74,21 @@
     }
 
     .nav-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 8px var(--cyan-glow));
     }
 
     .nav-title {
       font-weight: 700;
       font-size: 1.15rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
     .nav-title span {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
     .nav-links {
@@ -88,14 +102,14 @@
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       transition: color 0.2s;
       position: relative;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
     .nav-links a::after {
@@ -105,7 +119,8 @@
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--neon);
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
       transition: width 0.25s;
     }
 
@@ -128,7 +143,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background: var(--white);
+      background: var(--cyan);
       transition: all 0.3s;
     }
 
@@ -147,7 +162,8 @@
       top: 64px;
       left: 0;
       right: 0;
-      background: rgba(0, 0, 0, 0.97);
+      background: rgba(0, 8, 12, 0.95);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem;
       display: none;
@@ -170,10 +186,9 @@
     }
 
     .mobile-menu a:hover {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
-    /* ===== HERO ===== */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -191,44 +206,55 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--neon-glow) 0%, transparent 70%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 65%);
       transform: translate(-50%, -50%);
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.4;
+    }
+
+    .hero-logo-wrap {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.45), rgba(0,229,255,0.08));
+      margin-bottom: 1.75rem;
+      box-shadow: 0 0 40px var(--cyan-glow);
+      animation: float 4.5s ease-in-out infinite;
     }
 
     .hero-logo {
-      width: 160px;
-      height: 160px;
-      margin-bottom: 1.75rem;
-      filter: drop-shadow(0 0 18px var(--neon-glow));
-      animation: float 4s ease-in-out infinite;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #000;
     }
 
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
+      50% { transform: translateY(-14px); }
     }
 
     .hero h1 {
       font-size: clamp(2.2rem, 8vw, 3.8rem);
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 0.5rem;
       text-transform: uppercase;
     }
 
     .hero h1 span {
-      color: var(--neon);
-      text-shadow: 0 0 20px var(--neon-glow);
+      color: var(--cyan);
+      text-shadow: 0 0 24px var(--cyan-glow);
     }
 
     .hero-tagline {
       font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto 2.5rem;
     }
 
@@ -240,7 +266,7 @@
       padding: 0.9rem 2rem;
       font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-decoration: none;
       border-radius: 4px;
       cursor: pointer;
@@ -249,27 +275,26 @@
     }
 
     .btn-primary {
-      background: var(--neon);
-      color: var(--white);
-      box-shadow: 0 0 20px var(--neon-glow);
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 24px var(--cyan-glow);
     }
 
     .btn-primary:hover {
-      background: var(--neon-dim);
-      box-shadow: 0 0 30px var(--neon-glow);
+      background: var(--cyan-dim);
+      box-shadow: 0 0 36px var(--cyan-glow);
       transform: translateY(-2px);
     }
 
     .btn-outline {
       background: transparent;
-      color: var(--neon);
-      border: 1.5px solid var(--neon);
+      color: var(--cyan);
+      border: 1.5px solid var(--cyan);
     }
 
     .btn-outline:hover {
-      background: var(--neon);
-      color: var(--white);
-      box-shadow: 0 0 20px var(--neon-glow);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 20px var(--cyan-glow);
     }
 
     .hero-cta {
@@ -279,7 +304,6 @@
       justify-content: center;
     }
 
-    /* ===== SECTIONS ===== */
     section {
       padding: 5rem 1.5rem;
       max-width: 1100px;
@@ -289,13 +313,13 @@
     .section-title {
       font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 0.5rem;
       text-align: center;
     }
 
     .section-title span {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
     .section-sub {
@@ -305,18 +329,18 @@
       font-size: 1.05rem;
     }
 
-    /* ===== GAMES ===== */
     .game-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
+      backdrop-filter: blur(8px);
       transition: border-color 0.3s, box-shadow 0.3s;
     }
 
     .game-card:hover {
-      border-color: var(--neon);
-      box-shadow: 0 0 30px rgba(255, 0, 51, 0.15);
+      border-color: var(--cyan);
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
     }
 
     .game-media {
@@ -339,14 +363,15 @@
       gap: 0.75rem;
       color: var(--text-muted);
       font-size: 0.95rem;
-      background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0f 100%);
+      background: linear-gradient(135deg, rgba(0,15,25,0.9) 0%, rgba(0,40,50,0.6) 100%);
       border-bottom: 1px solid var(--border);
     }
 
     .game-media .placeholder svg {
       width: 48px;
       height: 48px;
-      opacity: 0.4;
+      opacity: 0.45;
+      stroke: var(--cyan);
     }
 
     .game-body {
@@ -357,11 +382,11 @@
       font-size: 1.5rem;
       font-weight: 700;
       margin-bottom: 0.75rem;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .game-body h3 span {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
     .game-body p {
@@ -380,10 +405,11 @@
     .tag {
       font-size: 0.75rem;
       padding: 0.3rem 0.7rem;
-      background: rgba(255, 0, 51, 0.12);
-      color: var(--neon);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.25);
       border-radius: 3px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       font-weight: 500;
     }
 
@@ -404,13 +430,13 @@
       justify-content: center;
       color: var(--text-muted);
       font-size: 0.85rem;
+      transition: border-color 0.2s;
     }
 
     .screenshot:hover {
-      border-color: var(--neon-dim);
+      border-color: var(--cyan-dim);
     }
 
-    /* ===== ABOUT ===== */
     .about-grid {
       display: grid;
       gap: 2rem;
@@ -427,25 +453,26 @@
 
     .about-highlight {
       background: var(--bg-card);
-      border-left: 3px solid var(--neon);
+      border-left: 3px solid var(--cyan);
       padding: 1.25rem 1.5rem;
       border-radius: 0 8px 8px 0;
       margin-top: 1.5rem;
+      backdrop-filter: blur(6px);
     }
 
     .about-highlight strong {
-      color: var(--neon);
+      color: var(--cyan);
     }
 
-    /* ===== CONTACT ===== */
     .contact-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 2rem 1.5rem;
       text-align: center;
       max-width: 480px;
       margin: 0 auto;
+      backdrop-filter: blur(8px);
     }
 
     .contact-box p {
@@ -456,23 +483,22 @@
     .contact-email {
       display: inline-block;
       font-size: 1.15rem;
-      color: var(--neon);
+      color: var(--cyan);
       text-decoration: none;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       padding: 0.75rem 1.5rem;
-      border: 1px solid var(--neon);
+      border: 1px solid var(--cyan);
       border-radius: 4px;
       transition: all 0.25s;
     }
 
     .contact-email:hover {
-      background: var(--neon);
-      color: var(--white);
-      box-shadow: 0 0 20px var(--neon-glow);
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 24px var(--cyan-glow);
     }
 
-    /* ===== FOOTER ===== */
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 1.5rem;
@@ -482,251 +508,35 @@
     }
 
     footer .logo-small {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       margin-bottom: 0.75rem;
-      opacity: 0.85;
+      border-radius: 50%;
+      object-fit: contain;
+      opacity: 0.9;
     }
 
     footer a {
-      color: var(--neon);
+      color: var(--cyan);
       text-decoration: none;
     }
 
-    /* ===== RESPONSIVE ===== */
     @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-      .hamburger {
-        display: none;
-      }
-      .mobile-menu {
-        display: none !important;
-      }
-      .hero-logo {
-        width: 200px;
-        height: 200px;
-      }
-      .screenshots {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .about-grid {
-        grid-template-columns: 1.4fr 1fr;
-        align-items: start;
-      }
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .mobile-menu { display: none !important; }
+      .hero-logo-wrap { width: 220px; height: 220px; }
+      .screenshots { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
     }
 
     @media (min-width: 1024px) {
-      section {
-        padding: 6rem 2rem;
-      }
+      section { padding: 6rem 2rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav class="nav">
     <a href="#home" class="nav-brand">
-      <!-- Logo SVG -->
-      <svg class="nav-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="#2b6cff" stroke-width="4"/>
-        <polygon points="50,12 88,50 50,88 12,50" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-        <line x1="50" y1="12" x2="50" y2="88" stroke="#ffffff" stroke-width="2"/>
-        <line x1="12" y1="50" x2="88" y2="50" stroke="#ffffff" stroke-width="2"/>
-        <polygon points="50,12 30,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-        <polygon points="50,12 70,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-        <polygon points="50,88 30,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-        <polygon points="50,88 70,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-      </svg>
-      <span class="nav-title">ORX<span>CAD</span></span>
-    </a>
-
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#games">Games</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </div>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="#2b6cff" stroke-width="3.5"/>
-      <polygon points="50,14 86,50 50,86 14,50" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-      <line x1="50" y1="14" x2="50" y2="86" stroke="#ffffff" stroke-width="1.8"/>
-      <line x1="14" y1="50" x2="86" y2="50" stroke="#ffffff" stroke-width="1.8"/>
-      <!-- inner triangles -->
-      <polygon points="50,14 32,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-      <polygon points="50,14 68,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-      <polygon points="50,86 32,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-      <polygon points="50,86 68,50 50,50" fill="none" stroke="#2b6cff" stroke-width="1.5"/>
-      <!-- hatch marks -->
-      <line x1="22" y1="38" x2="30" y2="30" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
-      <line x1="25" y1="42" x2="33" y2="34" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
-      <line x1="70" y1="30" x2="78" y2="38" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
-      <line x1="67" y1="34" x2="75" y2="42" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
-    </svg>
-
-    <h1>ORX<span>CAD</span> Labs</h1>
-    <p class="hero-tagline">Indie game studio crafting intense, atmospheric experiences. Built by one, powered by pure passion.</p>
-    <div class="hero-cta">
-      <a href="#games" class="btn btn-primary">Play Starbreak Protocol</a>
-      <a href="#about" class="btn btn-outline">About the Studio</a>
-    </div>
-  </section>
-
-  <!-- GAMES -->
-  <section id="games">
-    <h2 class="section-title">Our <span>Games</span></h2>
-    <p class="section-sub">Currently in development / early access</p>
-
-    <article class="game-card">
-      <div class="game-media">
-        <div class="placeholder">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-          <span>Main Screenshot Placeholder</span>
-        </div>
-      </div>
-
-      <div class="game-body">
-        <h3>Starbreak <span>Protocol</span></h3>
-        <div class="game-tags">
-          <span class="tag">Action</span>
-          <span class="tag">Sci-Fi</span>
-          <span class="tag">Roguelike</span>
-          <span class="tag">Singleplayer</span>
-        </div>
-        <p>
-          Dive into a fractured space-time corridor where every decision fractures reality further. 
-          Pilot experimental tech, break protocols, and survive the collapse of entire star systems. 
-          Fast, brutal, and built for players who love high-stakes runs.
-        </p>
-
-        <div class="screenshots">
-          <div class="screenshot">Screenshot 1</div>
-          <div class="screenshot">Screenshot 2</div>
-          <div class="screenshot">Screenshot 3</div>
-        </div>
-
-        <a href="https://orxcad.itch.io/starbreak-protocol" class="btn btn-primary" target="_blank" rel="noopener">
-          Download on itch.io
-        </a>
-      </div>
-    </article>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="section-title">About <span>ORXCAD</span></h2>
-    <p class="section-sub">Small studio. Big ambition.</p>
-
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          ORXCAD Labs is an independent game studio focused on creating atmospheric, 
-          high-intensity experiences. We believe in tight gameplay loops, strong visual identity, 
-          and games that respect the player’s time and intelligence.
-        </p>
-        <p>
-          Currently a solo operation, every system, asset, and line of code is handcrafted 
-          with the goal of delivering something unique in the indie space.
-        </p>
-        <div class="about-highlight">
-          <strong>Mission:</strong> Ship games that feel dangerous, beautiful, and worth replaying.
-        </div>
-      </div>
-      <div class="about-text">
-        <p style="color: var(--text); font-weight: 600; margin-bottom: 0.75rem;">What we care about</p>
-        <p>• Clean, readable visuals with strong contrast</p>
-        <p>• Meaningful player agency and risk/reward</p>
-        <p>• No bloat — only what the game needs</p>
-        <p>• Direct communication with the community</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2 class="section-title">Get in <span>Touch</span></h2>
-    <p class="section-sub">Feedback, press, or collaboration</p>
-
-    <div class="contact-box">
-      <p>Have questions about Starbreak Protocol or want to reach the studio?</p>
-      <a href="mailto:contact@orxcadlabs.com" class="contact-email">contact@orxcadlabs.com</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <svg class="logo-small" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="#2b6cff" stroke-width="4"/>
-      <polygon points="50,14 86,50 50,86 14,50" fill="none" stroke="#ffffff" stroke-width="2.2"/>
-      <line x1="50" y1="14" x2="50" y2="86" stroke="#ffffff" stroke-width="1.8"/>
-      <line x1="14" y1="50" x2="86" y2="50" stroke="#ffffff" stroke-width="1.8"/>
-    </svg>
-    <p>© 2026 ORXCAD Labs. All rights reserved.</p>
-    <p style="margin-top: 0.5rem;">Built with passion · <a href="#home">Back to top</a></p>
-  </footer>
-
-  <script>
-    // Mobile menu
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('show');
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('show');
-      });
-    });
-
-    // Active nav on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-
-    function highlightNav() {
-      let current = '';
-      sections.forEach(section => {
-        const top = section.offsetTop - 100;
-        if (window.scrollY >= top) {
-          current = section.getAttribute('id');
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', highlightNav);
-    highlightNav();
-  </script>
-</body>
-</html>
-
-
+      <img src="data:image/png;base64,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
