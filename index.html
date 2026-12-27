@@ -45,6 +45,7 @@ h2{font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.2;margin-bottom:16px;text-sh
 .tag{color:var(--cyan);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px}
 .lead{color:var(--mute);max-width:560px;margin:18px auto 0}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.downloads{justify-content:flex-start}
 .btn{display:inline-block;padding:14px 26px;border:1px solid var(--cyan);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;transition:.25s;background:rgba(34,230,255,.08);color:var(--text);cursor:pointer;backdrop-filter:blur(8px);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
 .btn.fill{background:linear-gradient(135deg,rgba(34,230,255,.55),rgba(0,130,190,.35));color:#fff;box-shadow:inset 0 0 18px rgba(34,230,255,.7)}
 .btn:hover{box-shadow:inset 0 0 26px rgba(34,230,255,.8)}
@@ -137,12 +138,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-grad
   <p class="tag">Featured game</p>
   <h2>Starbreak Protocol</h2>
   <p class="copy">A sci-fi space shooter from ORXCAD Labs. Stop the alien invasion of Earth across 100 creative levels, collect Spacey Cubes, and build your fleet in the hangar with new ships, stat upgrades and shields. Ships range up to Mythic rarity, including Ravana's Chariot, inspired by the Ramayana.</p>
-  <ul class="features"><li>100 levels</li><li>Ship hangar</li><li>Upgrades and shields</li><li>Linux</li><li>WASD move, mouse shoot</li></ul>
+  <ul class="features"><li>100 levels</li><li>Ship hangar</li><li>Upgrades and shields</li><li>Linux and Windows</li><li>WASD move, mouse shoot</li></ul>
   <div class="shots">
    <figure><div class="shot"><img src="download.png" onerror="this.onerror=null;this.src='shot1.jpg'" alt="Main menu"></div><figcaption>Mission Control</figcaption></figure>
    <figure><div class="shot"><img src="download%20(1).png" onerror="this.onerror=null;this.src='download(1).png'" alt="Ship hangar"></div><figcaption>Ship Hangar</figcaption></figure>
   </div>
-  <a class="btn fill" href="https://orxcad-labs.itch.io/starbreak-protocol" target="_blank" rel="noopener">Download on itch.io</a>
+  <div class="actions downloads">
+   <a class="btn fill" href="https://orxcad-labs.itch.io/starbreak-protocol" target="_blank" rel="noopener">Download on itch.io for Linux</a>
+   <a class="btn fill" href="https://orxcad-labs.itch.io/starbreak-protocol-windows" target="_blank" rel="noopener">Download on itch.io for Windows</a>
+  </div>
  </div>
 </section>
 
